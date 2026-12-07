@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  sovai:
+    build: .
+    image: fbd-sovereign-ai-preview:0.1.0
+    ports:
+      - "127.0.0.1:8765:8765"   # loopback only
+    volumes:
+      - sovai-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: "no"
+volumes:
+  sovai-data:

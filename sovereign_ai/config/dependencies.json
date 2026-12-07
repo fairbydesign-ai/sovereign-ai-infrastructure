@@ -1,0 +1,13 @@
+{
+  "note": "Declared dependencies of the developer preview. Discovered values are added at runtime. This is not a complete software bill of materials.",
+  "runtime": [
+    {"name": "Python", "version": ">=3.11", "role": "interpreter", "licence": "PSF-2.0", "source": "python.org"},
+    {"name": "Python standard library (http.server, sqlite3, hashlib, hmac, json, zipfile)", "version": "bundled with Python", "role": "all functionality", "licence": "PSF-2.0", "source": "python.org"},
+    {"name": "SQLite", "version": "bundled with Python", "role": "transactional evidence and state store", "licence": "Public domain", "source": "sqlite.org"}
+  ],
+  "third_party_python_packages": [],
+  "external_services_in_default_demo": [],
+  "optional": [
+    {"name": "Ollama", "role": "optional local model runtime for the ollama-local adapter", "licence": "MIT", "source": "ollama.com", "used_by_default": false}
+  ]
+}

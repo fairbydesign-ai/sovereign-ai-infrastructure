@@ -3,6 +3,8 @@ message: "If you use this project or the FairByDesign Sovereign AI Control Frame
 title: "FairByDesign Sovereign AI Infrastructure"
 abstract: "Open-source, self-hostable infrastructure and an open control framework for deploying, governing and independently verifying AI systems: AI you can own, control and prove."
 type: software
+version: "0.1.0"
+date-released: 2026-12-07
 authors:
   - name: "FairByDesign"
     website: "https://fairbydesign.org"

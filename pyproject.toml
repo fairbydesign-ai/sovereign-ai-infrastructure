@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fbd-sovereign-ai-preview"
+version = "0.1.0"
+description = "FairByDesign Sovereign AI Infrastructure - Developer Preview: a self-hostable reference workflow for controlled, evidenced AI-agent actions."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "FairByDesign" }]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://fairbydesign.org"
+Source = "https://github.com/fairbydesign-ai/sovereign-ai-infrastructure"
+
+[project.scripts]
+sovai = "sovereign_ai.__main__:main"
+
+[tool.setuptools]
+packages = ["sovereign_ai"]
+
+[tool.setuptools.package-data]
+sovereign_ai = ["config/*.json", "config/adapters/*.json", "static/*.css"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"

@@ -1,0 +1,68 @@
+name: Pilot feedback (Developer Preview)
+description: Tell us how trying the preview went. Public. Do not include personal or confidential data.
+title: "[Pilot feedback] "
+labels: ["pilot-feedback", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying the preview. This issue is **public**. Do not include personal data, confidential
+        information or credentials. Report security problems privately, following SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and Python version
+      placeholder: e.g. Ubuntu 24.04, Python 3.12
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Did installation work?
+      options: ["Yes, first try", "Yes, after fixing something", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Did you complete the demo workflow?
+      options: ["Yes", "Partly", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: verify
+    attributes:
+      label: Did export and independent verification work?
+      options: ["Yes, on another computer", "Yes, on the same computer", "No", "Did not try"]
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck, or what was unclear?
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Usability or accessibility problems
+      description: Keyboard, screen reader, zoom, colour, language.
+  - type: dropdown
+    id: context
+    attributes:
+      label: Which best describes you? (optional)
+      options: ["Non-profit or civil society", "SME", "Researcher", "Journalist", "Auditor", "Educational or public-interest institution", "Individual", "Prefer not to say"]
+  - type: textarea
+    id: needed
+    attributes:
+      label: What would need to change before you could use something like this for real work?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Data
+      options:
+        - label: This report contains no personal, confidential or real operational data.
+          required: true

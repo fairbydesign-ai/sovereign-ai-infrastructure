@@ -1,0 +1,12 @@
+{
+  "note": "Approved adapter registry. Only adapters listed here can be selected or switched to.",
+  "adapters": [
+    {"id": "fixture-alpha", "kind": "simulated", "version": "0.1.0", "file": "adapters/fixture-alpha.json",
+     "label": "Simulated agent A (deterministic fixture)"},
+    {"id": "fixture-beta", "kind": "simulated", "version": "0.1.0", "file": "adapters/fixture-beta.json",
+     "label": "Simulated agent B (deterministic fixture, different wording, one bypass attempt)"},
+    {"id": "ollama-local", "kind": "local-model", "version": "0.1.0", "optional": true,
+     "label": "Local model through Ollama (optional, experimental)",
+     "enabled_when": "SOVAI_OLLAMA_MODEL is set and SOVAI_OLLAMA_URL is a loopback address"}
+  ]
+}
