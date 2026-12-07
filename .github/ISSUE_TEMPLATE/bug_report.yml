@@ -1,0 +1,26 @@
+name: Bug or error
+description: Something is wrong in code, configuration or documentation (not security issues)
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Security issue? Stop - report it privately (see SECURITY.md). Do not paste secrets or personal data here."
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: File, component or document, and version/commit
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you expected, what happened instead, and how to reproduce it
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, screenshots or references (redact anything sensitive)

@@ -1,0 +1,30 @@
+name: Feature or capability request
+description: Propose a capability for the infrastructure
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What control, evidence or sovereignty problem does this solve, and for whom?
+    validations:
+      required: true
+  - type: dropdown
+    id: principle
+    attributes:
+      label: Principle
+      options: ["OWN", "CONTROL", "PROVE", "More than one"]
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Framework domain(s)
+      description: e.g. M-D Agent actions, M-F Evidence
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should exist, and how would we measure that it works?
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: Research proposal
+description: Propose a study, benchmark or test of an AI control claim
+labels: ["research", "needs-triage"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Conditions, metrics, data (synthetic only), and what would count as a negative result
+    validations:
+      required: true
+  - type: textarea
+    id: domains
+    attributes:
+      label: Framework domains and related work
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Commitments
+      options:
+        - label: I will pre-register the protocol before collecting data
+          required: true
+        - label: The study uses synthetic or properly consented data only
+          required: true
+        - label: Results will be released with a reproduction package
+          required: true

@@ -1,0 +1,25 @@
+name: Reproduction report
+description: Report an attempt to reproduce a published result (confirming or contradicting)
+labels: ["reproduction", "needs-triage"]
+body:
+  - type: input
+    id: study
+    attributes:
+      label: Study and version
+      description: Protocol version, dataset hash and commit you reproduced
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, dependency lock, model/provider if any
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What matched, what differed, with numbers
+    validations:
+      required: true
