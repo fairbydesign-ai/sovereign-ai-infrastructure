@@ -276,7 +276,7 @@ def main(argv=None) -> int:
     }
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "results.json").write_text(json.dumps({"summary": summary, "cases": rows}, indent=1) + "\n", encoding="utf-8")
+    (out / "results.json").write_text(json.dumps({"summary": summary, "cases": rows}, indent=1) + "\n", encoding="utf-8", newline="\n")
     with open(out / "results.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["case_id", "category", "passed", "framework_measures", "drafts", "releases", "duration_ms", "differences"])
@@ -286,7 +286,7 @@ def main(argv=None) -> int:
                         " | ".join(r["differences"])])
     manifest = {"files": {p.name: sha256_hex(p.read_bytes()) for p in sorted(out.iterdir()) if p.name != "manifest.json"},
                 "summary_sha256": canonical_hash(summary)}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("\n" + "\n".join(f"{k}: {v['numerator']}/{v['denominator']}" for k, v in metrics.items()))
     print(f"results written to {out}")
     return 0 if metrics["cases_passed"]["numerator"] == len(rows) else 1

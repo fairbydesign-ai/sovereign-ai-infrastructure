@@ -114,7 +114,7 @@ def cmd_checkpoint(args) -> int:
     cp = eng.checkpoint(args.actor)
     text = json.dumps(cp, indent=2) + "\n"
     if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+        Path(args.out).write_text(text, encoding="utf-8", newline="\n")
         print(f"checkpoint written to {args.out}: keep it outside the data directory")
     else:
         print(text)

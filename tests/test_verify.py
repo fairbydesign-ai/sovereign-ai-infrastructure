@@ -38,6 +38,10 @@ class ExportVerify(EngineCase):
         with zipfile.ZipFile(str(self.bundle) + ".zip") as zf:
             self.assertIn(f"{self.bundle.name}/evidence.jsonl", zf.namelist())
 
+    def test_bundle_files_use_lf_line_endings(self):
+        for path in self.bundle.iterdir():
+            self.assertNotIn(b"\r", path.read_bytes(), path.name)
+
     def test_no_secrets_in_bundle(self):
         text = "".join(p.read_text(encoding="utf-8") for p in self.bundle.iterdir() if p.suffix in (".json", ".jsonl", ".csv"))
         for needle in ("password", "api_key", "secret_key", "token=", "BEGIN PRIVATE KEY"):

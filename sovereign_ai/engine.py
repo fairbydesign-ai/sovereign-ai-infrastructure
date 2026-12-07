@@ -484,7 +484,7 @@ class Engine:
                 tx.append(ts, "checkpoint.issued", None, None, {"seq": head["seq"], "hash": head["hash"], "by": issued_by})
             out = self.data_dir / "checkpoints"
             out.mkdir(exist_ok=True)
-            (out / f"checkpoint-{head['seq']:06d}.json").write_text(json.dumps(cp, indent=2) + "\n", encoding="utf-8")
+            (out / f"checkpoint-{head['seq']:06d}.json").write_text(json.dumps(cp, indent=2) + "\n", encoding="utf-8", newline="\n")
             return cp
 
     def latest_checkpoint(self) -> dict | None:

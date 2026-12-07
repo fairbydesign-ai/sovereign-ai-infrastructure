@@ -100,7 +100,7 @@ def write_manifest(bundle: Path, extra: dict | None = None):
         old = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
     manifest = {**old, **(extra or {}), "format": BUNDLE_FORMAT, "files": files,
                 "head": {"seq": last["seq"], "hash": last["hash"]}, "event_count": len(lines)}
-    (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
 
@@ -143,15 +143,15 @@ def export_bundle(engine, issued_by: str, out_dir: Path | None = None) -> Path:
     root = Path(out_dir) if out_dir else engine.data_dir / "exports"
     bundle = root / bundle_id
     bundle.mkdir(parents=True, exist_ok=False)
-    (bundle / "evidence.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (bundle / "timeline.csv").write_text(_timeline_csv(lines), encoding="utf-8")
-    (bundle / "approvals.json").write_text(json.dumps(approvals, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (bundle / "policy.json").write_text(json.dumps(engine.policy.data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (bundle / "scenario.json").write_text(json.dumps(engine.scenario, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (bundle / "people.json").write_text(json.dumps(engine.people, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (bundle / "dependencies.json").write_text(json.dumps(inventory, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (bundle / "evidence.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (bundle / "timeline.csv").write_text(_timeline_csv(lines), encoding="utf-8", newline="\n")
+    (bundle / "approvals.json").write_text(json.dumps(approvals, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    (bundle / "policy.json").write_text(json.dumps(engine.policy.data, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    (bundle / "scenario.json").write_text(json.dumps(engine.scenario, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    (bundle / "people.json").write_text(json.dumps(engine.people, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    (bundle / "dependencies.json").write_text(json.dumps(inventory, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     shutil.copyfile(Path(__file__).with_name("verify.py"), bundle / "verify.py")
-    (bundle / "VERIFY.txt").write_text(VERIFY_TXT, encoding="utf-8")
+    (bundle / "VERIFY.txt").write_text(VERIFY_TXT, encoding="utf-8", newline="\n")
     write_manifest(bundle, {"bundle_id": bundle_id, "created_at": ts, "created_by": issued_by,
                             "engine_version": __version__, "git_commit": inventory["discovered"]["git_commit"],
                             "policy_sha256": engine.policy.hash})
@@ -176,7 +176,7 @@ def _write(bundle: Path, records: list[dict], rechain: bool = False):
             rec["hash"] = canonical_hash(rec)
             prev = rec["hash"]
     text = "\n".join(canonical_bytes(r).decode("utf-8") for r in records) + "\n"
-    (bundle / "evidence.jsonl").write_text(text, encoding="utf-8")
+    (bundle / "evidence.jsonl").write_text(text, encoding="utf-8", newline="\n")
     write_manifest(bundle)  # the simulated attacker also updates the manifest
 
 
