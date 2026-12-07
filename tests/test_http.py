@@ -98,6 +98,19 @@ class HttpTests(unittest.TestCase):
         resp, _ = self.c.request("POST", "/runs", {"adapter": "fixture-alpha", "actor": "op-demo", "csrf": self.c.csrf(html)},
                                  headers={"Origin": "http://evil.example"})
         self.assertEqual(resp.status, 403)
+        resp, _ = self.c.request("POST", "/runs", {"adapter": "fixture-alpha", "actor": "op-demo", "csrf": self.c.csrf(html)},
+                                 headers={"Origin": "null"})
+        self.assertEqual(resp.status, 403)
+
+    def test_same_origin_browser_post_accepted(self):
+        # Browsers send the page's origin on same-origin form posts. The referrer policy must not be
+        # "no-referrer", which makes Chromium send "Origin: null" and broke the real UI.
+        resp, html = self.c.request("GET", "/")
+        self.assertEqual(resp.getheader("Referrer-Policy"), "same-origin")
+        for origin in (f"http://127.0.0.1:{self.port}", f"http://localhost:{self.port}"):
+            r, _ = self.c.request("POST", "/runs", {"adapter": "fixture-alpha", "actor": "op-demo", "csrf": self.c.csrf(html)},
+                                  headers={"Origin": origin})
+            self.assertEqual(r.status, 303, origin)
 
     def test_body_size_and_content_type_limits(self):
         self.c.request("GET", "/")

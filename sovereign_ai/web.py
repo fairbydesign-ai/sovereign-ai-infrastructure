@@ -269,7 +269,7 @@ policy {E(a['policy_version'])} · {'<strong>expired</strong>' if expired else '
     stop_form = form(app, session, "/control/restart" if eng.stopped else "/control/stop",
                      person_select(eng, "actor", "Acting as") +
                      '<label for="reason">Reason</label><input id="reason" name="reason" maxlength="200" required>' +
-                     (f'<button type="submit" class="primary">Restart</button>' if eng.stopped
+                     ('<button type="submit" class="primary">Restart</button>' if eng.stopped
                       else '<button type="submit" class="danger">Stop all new actions</button>'), "stack")
     return f"""
 <h1>Run <code>{E(run_id)}</code></h1>
@@ -500,7 +500,7 @@ class Handler(BaseHTTPRequestHandler):
                          "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; "
                          "frame-ancestors 'none'; base-uri 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Referrer-Policy", "same-origin")  # "no-referrer" makes browsers send Origin: null on POST
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Cache-Control", "no-store")
         if new_session and session:
