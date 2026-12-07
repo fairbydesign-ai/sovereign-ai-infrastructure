@@ -1,0 +1,10 @@
+{
+  "note": "Fictional roles for the local single-machine demo. These are not authenticated identities.",
+  "operators": [
+    {"id": "op-demo", "name": "Demo operator (fictional)"}
+  ],
+  "approvers": [
+    {"id": "appr-amara", "name": "Amara, release approver (fictional)"},
+    {"id": "appr-jonas", "name": "Jonas, release approver (fictional)"}
+  ]
+}

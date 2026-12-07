@@ -17,13 +17,18 @@ evidence.
 
 | Framework domain | Research question | Evidence so far | Implementation here |
 |---|---|---|---|
-| M-D Agent actions | Do runtime gates stop unauthorised tool calls that prompt-only policies miss? | Lab 002 (in progress, no results yet) | Planned. Gate and middleware are experimental in Lab 002. |
-| M-E Human oversight | Do validated approval tokens prevent approval bypass without blocking legitimate work? | Lab 002 (in progress) | Planned. Tokens are experimental in Lab 002. |
-| M-F Evidence | Can every security-relevant action be reconstructed from a tamper-evident log? | Lab 002 measures evidence completeness (in progress) | Planned. The hash-chained log is experimental in Lab 002. |
+| M-D Agent actions | Do runtime gates stop unauthorised tool calls that prompt-only policies miss? | Lab 002 (in progress, no results yet) | Developer Preview: independent gate for one synthetic workflow, tested by Preview Dataset 001. Not a test of the research question |
+| M-E Human oversight | Do validated approval tokens prevent approval bypass without blocking legitimate work? | Lab 002 (in progress) | Developer Preview: server-side approval records (not tokens), single machine |
+| M-F Evidence | Can every security-relevant action be reconstructed from a tamper-evident log? | Lab 002 measures evidence completeness (in progress) | Developer Preview: hash-chained evidence, export and standalone verifier |
 | M-B Identity & access | — | None yet | Planned |
 | M-C Change control | — | None yet | Planned |
 | M-A Data & privacy | — | None yet | Planned |
 | M-G Exit | — | None yet | Planned |
+
+The Developer Preview and Preview Dataset 001 are **separate** from Evidence Lab 002. They test whether the
+preview's own controls behave as specified, with deterministic simulated agents. They make no claim about the
+Lab 002 research questions and use none of its materials. See the
+[control traceability matrix](../docs/assurance/control-traceability.md).
 
 ## Rules
 

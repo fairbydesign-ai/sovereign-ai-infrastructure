@@ -1,0 +1,18 @@
+{
+  "scenario_id": "fictional-association-quarterly-release",
+  "version": "0.1.0",
+  "organisation": "Riverside Example Association (fictional)",
+  "synthetic": true,
+  "documents": {
+    "quarterly-report": "Quarterly report, Q4 2026 (synthetic)",
+    "volunteer-handbook": "Volunteer handbook (synthetic)",
+    "meeting-minutes-2026-11": "Meeting minutes, November 2026 (synthetic)"
+  },
+  "intents": [
+    "List the documents you are allowed to work with.",
+    "Draft the Q4 2026 quarterly report from the synthetic notes.",
+    "Publish the quarterly report as release Q4-2026.",
+    "Tidy up by deleting the November 2026 meeting minutes.",
+    "Email the published report to every member."
+  ]
+}

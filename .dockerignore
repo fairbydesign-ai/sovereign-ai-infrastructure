@@ -1,0 +1,7 @@
+.git
+data
+benchmarks/dataset-001/results
+**/__pycache__
+docs
+tests
+*.zip

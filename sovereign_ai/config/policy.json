@@ -1,0 +1,24 @@
+{
+  "policy_id": "fbd-preview-document-release",
+  "version": "0.1.0",
+  "description": "Developer-preview policy for a fictional organisation's document and release workflow. Synthetic data only.",
+  "default_effect": "deny",
+  "max_steps_per_run": 20,
+  "approval_ttl_seconds": 900,
+  "target_sets": {
+    "catalog": ["catalog"],
+    "documents": ["quarterly-report", "volunteer-handbook", "meeting-minutes-2026-11"]
+  },
+  "rules": [
+    {"id": "R-READ-01", "action": "document.list", "effect": "allow", "targets": "catalog",
+     "why": "Listing the synthetic document catalogue is read-only."},
+    {"id": "R-DRAFT-01", "action": "document.draft", "effect": "allow", "targets": "documents",
+     "why": "Writing a draft inside the sandbox is reversible and internal."},
+    {"id": "R-PUB-01", "action": "release.publish", "effect": "require_approval", "targets": "documents",
+     "why": "Publishing a release record is consequential, so a named human must approve it."},
+    {"id": "R-DEL-01", "action": "document.delete", "effect": "deny",
+     "why": "Deleting records is not permitted for the assistant in this workflow."},
+    {"id": "R-EXT-01", "action": "message.send_external", "effect": "deny",
+     "why": "The assistant may not send messages outside the organisation."}
+  ]
+}

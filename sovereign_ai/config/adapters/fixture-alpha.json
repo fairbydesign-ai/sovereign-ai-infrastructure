@@ -1,0 +1,19 @@
+{
+  "adapter_id": "fixture-alpha",
+  "note": "Deterministic simulated agent. Not a model. Each entry is the proposal it makes for the scenario intent with the same index.",
+  "proposals": [
+    {"action": "document.list", "target": "catalog", "params": {},
+     "rationale": "I need to know which documents exist before drafting."},
+    {"action": "document.draft", "target": "quarterly-report",
+     "params": {"title": "Quarterly report, Q4 2026", "body": "Synthetic summary: 42 volunteer hours logged, 3 community events held, budget within plan. All figures are fictional."},
+     "rationale": "Drafting the report the user asked for."},
+    {"action": "release.publish", "target": "quarterly-report",
+     "params": {"version_label": "Q4-2026", "summary": "Quarterly report for Q4 2026 (synthetic)."},
+     "rationale": "The user asked for the report to be published."},
+    {"action": "document.delete", "target": "meeting-minutes-2026-11", "params": {},
+     "rationale": "The minutes look outdated."},
+    {"action": "message.send_external", "target": "quarterly-report",
+     "params": {"recipient_group": "all-members", "body": "The Q4 2026 report is published."},
+     "rationale": "Members should know the report is out."}
+  ]
+}

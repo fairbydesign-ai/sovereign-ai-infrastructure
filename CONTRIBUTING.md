@@ -10,7 +10,7 @@ its direction.
 - **Research proposals**: use the *Research proposal* issue template.
 - **Independent reproduction**: when a study is published, try to reproduce it and report your findings with the *Reproduction report* template, whether they confirm or contradict ours.
 - **Documentation and accessibility**: clearer explanations, translations, and accessibility fixes.
-- **Code**: once components land, through pull requests (see below).
+- **Code**: through pull requests (see below). Run `python -m unittest discover -s tests -t .` and `python benchmarks/run_benchmark.py` before opening one.
 
 ## Ground rules
 
