@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Optional container path. The base image is pinned by digest (python:3.11.9-slim-bookworm).
-FROM python@sha256:8fb099199b9f2d70342674bd9dbccd3ed03a258f26bbd1d556822c6dfc60c317
+FROM python@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8
 LABEL org.opencontainers.image.title="FairByDesign Sovereign AI Infrastructure - Developer Preview" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/fairbydesign-ai/sovereign-ai-infrastructure"
